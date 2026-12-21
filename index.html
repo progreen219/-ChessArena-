@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChessArena — шахматы онлайн</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♞</text></svg>">
+</head>
+<body>
+<div class="bg-fx"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<header class="nav">
+  <a href="#/home" class="logo"><span class="lg">♞</span><span>Chess<b>Arena</b></span></a>
+  <nav class="links">
+    <a href="#/home" data-nav="home"><i>🏠</i><span data-i18n="nav_home"></span></a>
+    <a href="#/play" data-nav="play"><i>♟️</i><span data-i18n="nav_play"></span></a>
+    <a href="#/watch" data-nav="watch"><i>👁</i><span data-i18n="nav_watch"></span></a>
+    <a href="#/leaders" data-nav="leaders"><i>🏆</i><span data-i18n="nav_leaders"></span></a>
+    <a href="#/profile" data-nav="profile"><i>👤</i><span data-i18n="nav_profile"></span></a>
+  </nav>
+  <div class="nav-right">
+    <button class="icon-btn" id="soundBtn" title="Sound">🔊</button>
+    <button class="icon-btn" id="langBtn">RU</button>
+    <div id="userBox"></div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="badge" data-i18n="hero_badge"></span>
+        <h1 data-i18n="hero_title"></h1>
+        <p data-i18n="hero_sub"></p>
+        <div class="hero-cta">
+          <a class="btn big primary" href="#/play">▶ <span data-i18n="btn_play"></span></a>
+          <a class="btn big ghost" href="#/watch">👁 <span data-i18n="btn_watch"></span></a>
+        </div>
+        <div id="resumeBox"></div>
+        <div class="live-pill"><i class="pulse"></i><span id="liveCount"></span></div>
+      </div>
+      <div class="hero-board-wrap"><div class="hero-board" id="heroBoard"></div></div>
+    </div>
+    <div class="cards">
+      <a class="card menu-card" href="#/play"><div class="ic">♟️</div><h3 data-i18n="card_play_t"></h3><p data-i18n="card_play_d"></p><span class="arrow">→</span></a>
+      <a class="card menu-card" href="#/watch"><div class="ic">👁</div><h3 data-i18n="card_watch_t"></h3><p data-i18n="card_watch_d"></p><span class="arrow">→</span></a>
+      <a class="card menu-card" href="#/leaders"><div class="ic">🏆</div><h3 data-i18n="card_leaders_t"></h3><p data-i18n="card_leaders_d"></p><span class="arrow">→</span></a>
+      <a class="card menu-card" href="#/profile"><div class="ic">🎨</div><h3 data-i18n="card_profile_t"></h3><p data-i18n="card_profile_d"></p><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="view" id="view-play">
+    <h2 class="title" data-i18n="play_title"></h2>
+    <p class="sub" data-i18n="play_sub"></p>
+    <div class="mode-grid">
+      <button class="card mode-card" id="modeBot"><div class="ic big">🤖</div><h3 data-i18n="mode_bot"></h3><p data-i18n="mode_bot_d"></p></button>
+      <button class="card mode-card" id="modePvp"><div class="ic big">👥</div><h3 data-i18n="mode_pvp"></h3><p data-i18n="mode_pvp_d"></p></button>
+    </div>
+
+    <div class="panel setup hidden" id="botSetup">
+      <h3 data-i18n="choose_level"></h3>
+      <div class="levels" id="levels">
+        <button class="level" data-level="easy"><div class="lv-ic">🌱</div><h4 data-i18n="lvl_easy"></h4><p data-i18n="lvl_easy_d"></p><div class="stars">★☆☆</div></button>
+        <button class="level on" data-level="medium"><div class="lv-ic">⚔️</div><h4 data-i18n="lvl_medium"></h4><p data-i18n="lvl_medium_d"></p><div class="stars">★★☆</div></button>
+        <button class="level" data-level="hard"><div class="lv-ic">🔥</div><h4 data-i18n="lvl_hard"></h4><p data-i18n="lvl_hard_d"></p><div class="stars">★★★</div></button>
+      </div>
+      <div class="row2">
+        <div><h3 data-i18n="your_color"></h3>
+          <div class="seg" id="segColor">
+            <button data-v="w">♔ <span data-i18n="c_white"></span></button>
+            <button data-v="r" class="on">🎲 <span data-i18n="c_random"></span></button>
+            <button data-v="b">♚ <span data-i18n="c_black"></span></button>
+          </div></div>
+        <div><h3 data-i18n="time_ctrl"></h3>
+          <div class="seg" id="segBotTime">
+            <button data-v="0" class="on">∞</button>
+            <button data-v="10">10 <span data-i18n="min"></span></button>
+            <button data-v="15">15 <span data-i18n="min"></span></button>
+            <button data-v="30">30 <span data-i18n="min"></span></button>
+          </div></div>
+      </div>
+      <button class="btn big primary" id="startBot">▶ <span data-i18n="start_game"></span></button>
+    </div>
+
+    <div class="panel setup hidden" id="pvpSetup">
+      <h3 data-i18n="time_ctrl"></h3>
+      <div class="seg" id="segPvpTime">
+        <button data-v="10" class="on">10 <span data-i18n="min"></span></button>
+        <button data-v="15">15 <span data-i18n="min"></span></button>
+        <button data-v="20">20 <span data-i18n="min"></span></button>
+        <button data-v="30">30 <span data-i18n="min"></span></button>
+      </div>
+      <p class="hint" data-i18n="pvp_hint"></p>
+      <button class="btn big primary" id="findGame">🔍 <span data-i18n="find_opp"></span></button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="view" id="view-game">
+    <div class="game-layout">
+      <div class="board-col">
+        <div class="pbar" id="pTop"></div>
+        <div class="board-wrap"><div id="board" class="board"></div></div>
+        <div class="pbar" id="pBot"></div>
+      </div>
+      <aside class="side-col">
+        <div class="panel status" id="gStatus"></div>
+        <div class="panel moves" id="moves"></div>
+        <div class="panel controls" id="gControls"></div>
+        <div class="panel chat hidden" id="chatPanel">
+          <h4>💬 <span data-i18n="chat_title"></span></h4>
+          <div class="chat-list" id="chatList"></div>
+          <form id="chatForm"><input id="chatInput" maxlength="200" autocomplete="off" data-i18n-ph="chat_ph"><button class="btn small primary">➤</button></form>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WATCH -->
+  <section class="view" id="view-watch">
+    <h2 class="title">👁 <span data-i18n="watch_title"></span></h2>
+    <p class="sub" data-i18n="watch_sub"></p>
+    <div class="live-grid" id="liveList"></div>
+  </section>
+
+  <!-- LEADERS -->
+  <section class="view" id="view-leaders">
+    <h2 class="title">🏆 <span data-i18n="leaders_title"></span></h2>
+    <p class="sub" data-i18n="leaders_sub"></p>
+    <div class="panel" id="leadBody"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="view" id="view-profile"><div id="profileBox"></div></section>
+</main>
+
+<!-- MODALS -->
+<div class="modal" id="modalLogin"><div class="modal-card">
+  <button class="x" data-close>✕</button>
+  <div class="big-ic">♚</div>
+  <h3 data-i18n="login_title"></h3><p data-i18n="login_sub"></p>
+  <button class="btn big google" id="googleBtn"><span class="g">G</span><span data-i18n="login_google"></span></button>
+</div></div>
+
+<div class="modal" id="modalSearch"><div class="modal-card">
+  <div class="spinner"><span>♞</span></div>
+  <h3 data-i18n="search_title"></h3><p data-i18n="search_sub"></p>
+  <p class="big-timer" id="searchTimer">0:00</p>
+  <button class="btn ghost" id="cancelSearch" data-i18n="cancel"></button>
+</div></div>
+
+<div class="modal" id="modalOver"><div class="modal-card">
+  <div class="big-ic" id="overIcon">🏆</div>
+  <h3 id="overTitle"></h3><p id="overReason"></p><p class="delta" id="overDelta"></p>
+  <div class="btn-row">
+    <button class="btn primary" id="overAgain" data-i18n="play_again"></button>
+    <button class="btn ghost" id="overMenu" data-i18n="to_menu"></button>
+    <button class="btn ghost" data-close data-i18n="close"></button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
